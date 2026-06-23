@@ -26,12 +26,12 @@ function UserList() {
 
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-      <h2 className="mb-4 text-xl font-semibold text-gray-800">User List</h2>
+      <h2 className="mb-4 text-xl font-semibold text-gray-800">Listado de Usuarios</h2>
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <input
           type="text"
-          placeholder="Search by name or email..."
+          placeholder="Buscar por nombre o correo..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -39,7 +39,7 @@ function UserList() {
         />
         <input
           type="text"
-          placeholder="Filter by country..."
+          placeholder="Filtrar por país..."
           value={country}
           onChange={(e) => setCountry(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -50,32 +50,32 @@ function UserList() {
             onClick={handleSearch}
             className="rounded-md bg-primary-500 px-4 py-2 text-sm font-medium text-white hover:bg-primary-600 transition-colors"
           >
-            Search
+            Buscar
           </button>
           <button
             onClick={handleClear}
             className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
           >
-            Clear
+            Limpiar
           </button>
         </div>
       </div>
 
       {loading ? (
-        <p className="text-center text-sm text-gray-500 py-8">Loading...</p>
+        <p className="text-center text-sm text-gray-500 py-8">Cargando...</p>
       ) : users.length === 0 ? (
         <p className="text-center text-sm text-gray-500 py-8">
-          No users found.
+          No se encontraron usuarios.
         </p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-gray-200 bg-primary-50">
-                <th className="px-4 py-3 font-medium text-gray-700">Name</th>
-                <th className="px-4 py-3 font-medium text-gray-700">Email</th>
-                <th className="px-4 py-3 font-medium text-gray-700">Age</th>
-                <th className="px-4 py-3 font-medium text-gray-700">Country</th>
+                <th className="px-4 py-3 font-medium text-gray-700">Nombre</th>
+                <th className="px-4 py-3 font-medium text-gray-700">Correo</th>
+                <th className="px-4 py-3 font-medium text-gray-700">Edad</th>
+                <th className="px-4 py-3 font-medium text-gray-700">País</th>
               </tr>
             </thead>
             <tbody>

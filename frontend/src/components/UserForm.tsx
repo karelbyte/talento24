@@ -34,12 +34,12 @@ function UserForm() {
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
       <h2 className="mb-4 text-xl font-semibold text-gray-800">
-        Register User
+        Registrar Usuario
       </h2>
 
       {success && (
         <div className="mb-4 rounded-md bg-primary-50 border border-primary-200 p-3 text-sm text-primary-700">
-          User registered successfully.
+          Usuario registrado correctamente.
         </div>
       )}
 
@@ -52,7 +52,7 @@ function UserForm() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-            Name
+            Nombre
           </label>
           <input
             id="name"
@@ -67,7 +67,7 @@ function UserForm() {
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-            Email
+            Correo electrónico
           </label>
           <input
             id="email"
@@ -82,7 +82,7 @@ function UserForm() {
 
         <div>
           <label htmlFor="age" className="block text-sm font-medium text-gray-700">
-            Age
+            Edad
           </label>
           <input
             id="age"
@@ -99,7 +99,7 @@ function UserForm() {
 
         <div>
           <label htmlFor="country" className="block text-sm font-medium text-gray-700">
-            Country
+            País
           </label>
           <input
             id="country"
@@ -116,7 +116,7 @@ function UserForm() {
           type="submit"
           className="w-full rounded-md bg-primary-500 px-4 py-2 text-sm font-medium text-white hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 transition-colors"
         >
-          Register
+          Registrar
         </button>
       </form>
     </div>
