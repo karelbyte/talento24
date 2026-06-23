@@ -1,107 +1,106 @@
-# User Registry
+# Registro de Usuarios
 
-Fullstack application for user registration and listing.
+Aplicación fullstack para el registro y consulta de usuarios.
 
-## Tech Stack
+## Stack Tecnológico
 
 - **Frontend:** React 18 + TypeScript + Vite + Tailwind CSS + Zustand
 - **Backend:** Python 3.12 + FastAPI + SQLAlchemy + Pydantic + uv
-- **Database:** PostgreSQL 16
-- **Infrastructure:** Docker + Docker Compose
+- **Base de datos:** PostgreSQL 16
+- **Infraestructura:** Docker + Docker Compose
 
-## Project Structure
+## Estructura del Proyecto
 
 ```
-├── backend/              # FastAPI application
+├── backend/              # Aplicación FastAPI
 │   ├── app/
-│   │   ├── main.py       # Entry point, CORS, router registration
-│   │   ├── config.py     # Settings (pydantic-settings)
-│   │   ├── database.py   # SQLAlchemy engine and session
-│   │   ├── models/       # ORM models
-│   │   ├── schemas/      # Pydantic request/response schemas
-│   │   └── routers/      # API endpoints
+│   │   ├── main.py       # Punto de entrada, CORS, registro de routers
+│   │   ├── config.py     # Configuración (pydantic-settings)
+│   │   ├── database.py   # Motor y sesión SQLAlchemy
+│   │   ├── models/       # Modelos ORM
+│   │   ├── schemas/      # Schemas Pydantic (request/response)
+│   │   └── routers/      # Endpoints de la API
 │   ├── Dockerfile
 │   └── pyproject.toml
-├── frontend/             # React application
+├── frontend/             # Aplicación React
 │   ├── src/
-│   │   ├── main.tsx      # Entry point
-│   │   ├── App.tsx       # Root component (layout)
-│   │   ├── index.css     # Tailwind directives
-│   │   ├── components/   # UI components (UserForm, UserList)
-│   │   ├── store/        # Zustand global state
-│   │   ├── services/     # API communication layer
-│   │   └── types/        # TypeScript interfaces
+│   │   ├── main.tsx      # Punto de entrada
+│   │   ├── App.tsx       # Componente raíz (layout)
+│   │   ├── index.css     # Directivas Tailwind
+│   │   ├── components/   # Componentes UI (UserForm, UserList, ConfirmModal)
+│   │   ├── store/        # Estado global (Zustand)
+│   │   ├── services/     # Capa de comunicación con la API
+│   │   └── types/        # Interfaces TypeScript
 │   ├── Dockerfile
 │   └── package.json
-├── docker/
-│   └── db/
-│       └── init.sql      # DB initialization
 ├── docker-compose.yml
 ├── .env.example
 └── .gitignore
 ```
 
-## Features
+## Funcionalidades
 
-- User registration with validated form (name, email, age, country)
-- User listing with search by name/email and filter by country
-- Email uniqueness validation
-- Global state management with Zustand
-- Auto-generated API documentation (Swagger UI)
-- Light green branding theme
+- Registro de usuarios con formulario validado (nombre, email, edad, país)
+- Listado de usuarios con búsqueda por nombre/email y filtro por país
+- Eliminación de usuarios con modal de confirmación
+- Validación de email único
+- Estado global con Zustand
+- Documentación API auto-generada (Swagger UI)
+- Empty state cuando no hay usuarios registrados
 
-## Getting Started
+## Inicio Rápido
 
-### Prerequisites
+### Requisitos previos
 
 - Docker
 - Docker Compose
 
-### Installation
+### Instalación
 
-1. Clone the repository:
+1. Clonar el repositorio:
 
 ```bash
-git clone <repository-url>
+git clone <url-del-repositorio>
 cd user-registry
 ```
 
-2. Create the environment file:
+2. Crear el archivo de entorno:
 
 ```bash
 cp .env.example .env
 ```
 
-3. Start all services:
+3. Levantar los servicios:
 
 ```bash
 docker compose up --build
 ```
 
-### Access
+### Accesos
 
-| Service  | URL                     |
-|----------|-------------------------|
-| Frontend | http://localhost:5173    |
-| Backend  | http://localhost:8000    |
-| API Docs | http://localhost:8000/docs |
-| Health   | http://localhost:8000/health |
+| Servicio       | URL                          |
+|----------------|------------------------------|
+| Frontend       | http://localhost:5173         |
+| Backend        | http://localhost:8000         |
+| Documentación  | http://localhost:8000/docs    |
+| Health Check   | http://localhost:8000/health  |
 
-## API Endpoints
+## Endpoints de la API
 
-| Method | Route      | Description                          |
-|--------|-----------|--------------------------------------|
-| GET    | /health   | Health check                         |
-| POST   | /users/   | Register a new user                  |
-| GET    | /users/   | List users (query: search, country)  |
+| Método | Ruta         | Descripción                              |
+|--------|-------------|------------------------------------------|
+| GET    | /health     | Verificación de estado                   |
+| POST   | /users/     | Registrar un nuevo usuario               |
+| GET    | /users/     | Listar usuarios (query: search, country) |
+| DELETE | /users/{id} | Eliminar un usuario                      |
 
-## Environment Variables
+## Variables de Entorno
 
-| Variable          | Description              | Default         |
-|-------------------|--------------------------|-----------------|
-| POSTGRES_USER     | Database user            | app_user        |
-| POSTGRES_PASSWORD | Database password        | app_password    |
-| POSTGRES_DB       | Database name            | user_registry   |
-| BACKEND_PORT      | Backend exposed port     | 8000            |
-| FRONTEND_PORT     | Frontend exposed port    | 5173            |
-| VITE_API_URL      | API URL for frontend     | http://localhost:8000 |
+| Variable          | Descripción                | Valor por defecto       |
+|-------------------|----------------------------|-------------------------|
+| POSTGRES_USER     | Usuario de la base de datos| app_user                |
+| POSTGRES_PASSWORD | Contraseña de la BD        | app_password            |
+| POSTGRES_DB       | Nombre de la BD            | user_registry           |
+| BACKEND_PORT      | Puerto expuesto del backend| 8000                    |
+| FRONTEND_PORT     | Puerto expuesto del frontend| 5173                   |
+| VITE_API_URL      | URL de la API para el frontend | http://localhost:8000|

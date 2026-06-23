@@ -16,7 +16,7 @@ export async function createUser(data: UserFormData): Promise<User> {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.detail || "Failed to create user");
+    throw new Error(error.detail || "Error al crear usuario");
   }
 
   return response.json();
@@ -36,7 +36,7 @@ export async function fetchUsers(
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error("Failed to fetch users");
+    throw new Error("Error al obtener usuarios");
   }
 
   return response.json();
@@ -49,6 +49,6 @@ export async function deleteUser(id: number): Promise<void> {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.detail || "Failed to delete user");
+    throw new Error(error.detail || "Error al eliminar usuario");
   }
 }

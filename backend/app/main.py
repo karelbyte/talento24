@@ -8,8 +8,8 @@ from app.routers.users import router as users_router
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="User Registry API",
-    description="API for user registration and listing",
+    title="Registro de Usuarios API",
+    description="API para el registro y consulta de usuarios",
     version="1.0.0",
 )
 

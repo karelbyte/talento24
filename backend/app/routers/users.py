@@ -14,7 +14,7 @@ def create_user(user_data: UserCreate, db: Session = Depends(get_db)):
     if existing_user:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="A user with this email already exists",
+            detail="Ya existe un usuario con este correo electrónico",
         )
 
     user = User(**user_data.model_dump())
@@ -26,8 +26,8 @@ def create_user(user_data: UserCreate, db: Session = Depends(get_db)):
 
 @router.get("/", response_model=list[UserResponse])
 def get_users(
-    search: str | None = Query(None, description="Search by name or email"),
-    country: str | None = Query(None, description="Filter by country"),
+    search: str | None = Query(None, description="Buscar por nombre o correo"),
+    country: str | None = Query(None, description="Filtrar por país"),
     db: Session = Depends(get_db),
 ):
     query = db.query(User)
@@ -50,7 +50,7 @@ def delete_user(user_id: int, db: Session = Depends(get_db)):
     if not user:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found",
+            detail="Usuario no encontrado",
         )
 
     db.delete(user)
