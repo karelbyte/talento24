@@ -18,7 +18,7 @@ describe("UserList", () => {
   it("muestra la tabla cuando hay usuarios", () => {
     useUserStore.setState({
       users: [
-        { id: 1, name: "Juan", email: "juan@test.com", age: 25, country: "Colombia" },
+        { id: 1, name: "Karel Puerto", email: "karelpuerto78@gmail.com", age: 40, country: "Mexico" },
       ],
       loading: false,
       error: null,
@@ -26,16 +26,16 @@ describe("UserList", () => {
 
     render(<UserList />);
 
-    expect(screen.getByText("Juan")).toBeInTheDocument();
-    expect(screen.getByText("juan@test.com")).toBeInTheDocument();
-    expect(screen.getByText("25")).toBeInTheDocument();
-    expect(screen.getByText("Colombia")).toBeInTheDocument();
+    expect(screen.getByText("Karel Puerto")).toBeInTheDocument();
+    expect(screen.getByText("karelpuerto78@gmail.com")).toBeInTheDocument();
+    expect(screen.getByText("40")).toBeInTheDocument();
+    expect(screen.getByText("Mexico")).toBeInTheDocument();
   });
 
   it("muestra el botón Nuevo Usuario cuando hay usuarios", () => {
     useUserStore.setState({
       users: [
-        { id: 1, name: "Ana", email: "ana@test.com", age: 28, country: "México" },
+        { id: 1, name: "Karel Puerto", email: "karelpuerto78@gmail.com", age: 40, country: "México" },
       ],
       loading: false,
       error: null,

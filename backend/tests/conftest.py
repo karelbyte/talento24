@@ -38,8 +38,8 @@ def client():
 @pytest.fixture
 def sample_user():
     return {
-        "name": "Juan Pérez",
-        "email": "juan@example.com",
+        "name": "Karel Puerto",
+        "email": "karelpuerto78@gmail.com",
         "age": 30,
-        "country": "Colombia",
+        "country": "Mexico",
     }
