@@ -1,106 +1,63 @@
 # Registro de Usuarios
 
-Aplicación fullstack para el registro y consulta de usuarios.
+App fullstack para registrar y consultar usuarios. Hecha con React + FastAPI + PostgreSQL, todo dockerizado.
 
-## Stack Tecnológico
+## Stack
 
-- **Frontend:** React 18 + TypeScript + Vite + Tailwind CSS + Zustand
-- **Backend:** Python 3.12 + FastAPI + SQLAlchemy + Pydantic + uv
-- **Base de datos:** PostgreSQL 16
-- **Infraestructura:** Docker + Docker Compose
+- Frontend: React 18, TypeScript, Vite, Tailwind CSS, Zustand
+- Backend: Python 3.12, FastAPI, SQLAlchemy, Pydantic
+- BD: PostgreSQL 16
+- Docker Compose para levantar todo junto
 
-## Estructura del Proyecto
+## Cómo levantar el proyecto
 
-```
-├── backend/              # Aplicación FastAPI
-│   ├── app/
-│   │   ├── main.py       # Punto de entrada, CORS, registro de routers
-│   │   ├── config.py     # Configuración (pydantic-settings)
-│   │   ├── database.py   # Motor y sesión SQLAlchemy
-│   │   ├── models/       # Modelos ORM
-│   │   ├── schemas/      # Schemas Pydantic (request/response)
-│   │   └── routers/      # Endpoints de la API
-│   ├── Dockerfile
-│   └── pyproject.toml
-├── frontend/             # Aplicación React
-│   ├── src/
-│   │   ├── main.tsx      # Punto de entrada
-│   │   ├── App.tsx       # Componente raíz (layout)
-│   │   ├── index.css     # Directivas Tailwind
-│   │   ├── components/   # Componentes UI (UserForm, UserList, ConfirmModal)
-│   │   ├── store/        # Estado global (Zustand)
-│   │   ├── services/     # Capa de comunicación con la API
-│   │   └── types/        # Interfaces TypeScript
-│   ├── Dockerfile
-│   └── package.json
-├── docker-compose.yml
-├── .env.example
-└── .gitignore
-```
-
-## Funcionalidades
-
-- Registro de usuarios con formulario validado (nombre, email, edad, país)
-- Listado de usuarios con búsqueda por nombre/email y filtro por país
-- Eliminación de usuarios con modal de confirmación
-- Validación de email único
-- Estado global con Zustand
-- Documentación API auto-generada (Swagger UI)
-- Empty state cuando no hay usuarios registrados
-
-## Inicio Rápido
-
-### Requisitos previos
-
-- Docker
-- Docker Compose
-
-### Instalación
-
-1. Clonar el repositorio:
+Necesitas tener Docker y Docker Compose instalados.
 
 ```bash
-git clone <url-del-repositorio>
+# Clonar el repo
+git clone <url-del-repo>
 cd user-registry
-```
 
-2. Crear el archivo de entorno:
-
-```bash
+# Crear archivo de entorno
 cp .env.example .env
-```
 
-3. Levantar los servicios:
-
-```bash
+# Levantar todo
 docker compose up --build
 ```
 
-### Accesos
+Una vez que termine de buildear:
 
-| Servicio       | URL                          |
-|----------------|------------------------------|
-| Frontend       | http://localhost:5173         |
-| Backend        | http://localhost:8000         |
-| Documentación  | http://localhost:8000/docs    |
-| Health Check   | http://localhost:8000/health  |
+- Frontend: http://localhost:5173
+- Backend/API: http://localhost:8000
+- Swagger: http://localhost:8000/docs
 
-## Endpoints de la API
+## Qué hace
 
-| Método | Ruta         | Descripción                              |
-|--------|-------------|------------------------------------------|
-| GET    | /health     | Verificación de estado                   |
-| POST   | /users/     | Registrar un nuevo usuario               |
-| GET    | /users/     | Listar usuarios (query: search, country) |
-| DELETE | /users/{id} | Eliminar un usuario                      |
+- Formulario para registrar usuarios (nombre, email, edad, país)
+- Listado con búsqueda por nombre/email y filtro por país
+- Eliminar usuarios con confirmación
+- Validaciones tanto en frontend como en backend
+- El email es único, no se puede repetir
 
-## Variables de Entorno
+## API
 
-| Variable          | Descripción                | Valor por defecto       |
-|-------------------|----------------------------|-------------------------|
-| POSTGRES_USER     | Usuario de la base de datos| app_user                |
-| POSTGRES_PASSWORD | Contraseña de la BD        | app_password            |
-| POSTGRES_DB       | Nombre de la BD            | user_registry           |
-| BACKEND_PORT      | Puerto expuesto del backend| 8000                    |
-| FRONTEND_PORT     | Puerto expuesto del frontend| 5173                   |
-| VITE_API_URL      | URL de la API para el frontend | http://localhost:8000|
+```
+GET    /health       → verificar que el backend está vivo
+POST   /users/       → crear usuario
+GET    /users/       → listar usuarios (acepta query params: search, country)
+DELETE /users/{id}   → eliminar usuario
+```
+
+## Variables de entorno
+
+Están en `.env.example`. Las principales:
+
+- `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` → config de la BD
+- `VITE_API_URL` → URL del backend que usa el frontend (por defecto http://localhost:8000)
+
+## Notas
+
+- Las tablas se crean solas al arrancar el backend (SQLAlchemy se encarga)
+- El frontend tiene hot reload montando el volumen de `src/`
+- El backend también tiene reload con uvicorn en modo dev
+- Se usa `uv` como gestor de paquetes en el backend (más rápido que pip)
