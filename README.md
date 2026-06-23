@@ -5,7 +5,7 @@ Fullstack application for user registration and listing.
 ## Tech Stack
 
 - **Frontend:** React 18 + TypeScript + Vite + Tailwind CSS + Zustand
-- **Backend:** Python 3.12 + FastAPI + SQLAlchemy + Pydantic
+- **Backend:** Python 3.12 + FastAPI + SQLAlchemy + Pydantic + uv
 - **Database:** PostgreSQL 16
 - **Infrastructure:** Docker + Docker Compose
 
@@ -21,7 +21,7 @@ Fullstack application for user registration and listing.
 │   │   ├── schemas/      # Pydantic request/response schemas
 │   │   └── routers/      # API endpoints
 │   ├── Dockerfile
-│   └── requirements.txt
+│   └── pyproject.toml
 ├── frontend/             # React application
 │   ├── src/
 │   │   ├── main.tsx      # Entry point
