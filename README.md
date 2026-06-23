@@ -77,3 +77,7 @@ cd frontend
 npm install
 npm test
 ```
+
+## Postman
+
+Hay una colección en `postman_collection.json` lista para importar en Postman o Thunder Client.
