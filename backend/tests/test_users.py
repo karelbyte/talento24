@@ -42,7 +42,8 @@ def test_get_users(client, sample_user):
 
 def test_get_users_search(client, sample_user):
     client.post("/users/", json=sample_user)
-    response = client.get("/users/?search=juan")
+    name_fragment = sample_user["name"][:4].lower()
+    response = client.get(f"/users/?search={name_fragment}")
     assert response.status_code == 200
     assert len(response.json()) == 1
 
@@ -53,11 +54,11 @@ def test_get_users_search(client, sample_user):
 
 def test_get_users_filter_country(client, sample_user):
     client.post("/users/", json=sample_user)
-    response = client.get("/users/?country=Colombia")
+    response = client.get(f"/users/?country={sample_user['country']}")
     assert response.status_code == 200
     assert len(response.json()) == 1
 
-    response = client.get("/users/?country=Mexico")
+    response = client.get("/users/?country=PaisInexistente")
     assert response.status_code == 200
     assert len(response.json()) == 0
 
