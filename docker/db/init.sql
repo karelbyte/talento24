@@ -1,0 +1,2 @@
+-- Initial database setup
+-- Tables will be created by the backend ORM on startup
