@@ -44,12 +44,14 @@ function UserList() {
       <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-xl font-semibold text-gray-800">Listado de Usuarios</h2>
-          <button
-            onClick={() => setShowForm(true)}
-            className="rounded-md bg-primary-500 px-4 py-2 text-sm font-medium text-white hover:bg-primary-600 transition-colors"
-          >
-            Nuevo Usuario
-          </button>
+          {users.length > 0 && (
+            <button
+              onClick={() => setShowForm(true)}
+              className="rounded-md bg-primary-500 px-4 py-2 text-sm font-medium text-white hover:bg-primary-600 transition-colors"
+            >
+              Nuevo Usuario
+            </button>
+          )}
         </div>
 
         <div className="mb-4 flex flex-col gap-3 sm:flex-row">
