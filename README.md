@@ -9,7 +9,7 @@ App fullstack para registrar y consultar usuarios. Hecha con React + FastAPI + P
 - BD: PostgreSQL 16
 - Docker Compose para levantar todo junto
 
-## Cómo levantar el proyecto
+## Como levantar el proyecto
 
 Necesitas tener Docker y Docker Compose instalados.
 
@@ -31,7 +31,7 @@ Una vez que termine de buildear:
 - Backend/API: http://localhost:8000
 - Swagger: http://localhost:8000/docs
 
-## Qué hace
+## Que hace
 
 - Formulario para registrar usuarios (nombre, email, edad, país)
 - Listado con búsqueda por nombre/email y filtro por país
@@ -61,3 +61,19 @@ Están en `.env.example`. Las principales:
 - El frontend tiene hot reload montando el volumen de `src/`
 - El backend también tiene reload con uvicorn en modo dev
 - Se usa `uv` como gestor de paquetes en el backend (más rápido que pip)
+
+## Tests
+
+**Backend (PyTest):**
+```bash
+cd backend
+uv pip install --system .[test]
+pytest
+```
+
+**Frontend (Vitest):**
+```bash
+cd frontend
+npm install
+npm test
+```
