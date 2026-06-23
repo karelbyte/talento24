@@ -41,3 +41,14 @@ export async function fetchUsers(
 
   return response.json();
 }
+
+export async function deleteUser(id: number): Promise<void> {
+  const response = await fetch(`${API_URL}/users/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.detail || "Failed to delete user");
+  }
+}

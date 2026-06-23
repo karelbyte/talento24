@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { User } from "../types/user";
-import { fetchUsers, createUser } from "../services/api";
+import { fetchUsers, createUser, deleteUser } from "../services/api";
 import { UserFormData } from "../types/user";
 
 interface UserState {
@@ -9,6 +9,7 @@ interface UserState {
   error: string | null;
   loadUsers: (search?: string, country?: string) => Promise<void>;
   addUser: (data: UserFormData) => Promise<void>;
+  removeUser: (id: number) => Promise<void>;
 }
 
 export const useUserStore = create<UserState>((set) => ({
@@ -35,6 +36,21 @@ export const useUserStore = create<UserState>((set) => ({
     } catch (err) {
       const message = err instanceof Error ? err.message : "Unknown error";
       console.error("Error creating user:", message);
+      set({ error: message });
+      throw err;
+    }
+  },
+
+  removeUser: async (id: number) => {
+    set({ error: null });
+    try {
+      await deleteUser(id);
+      set((state) => ({
+        users: state.users.filter((user) => user.id !== id),
+      }));
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Unknown error";
+      console.error("Error deleting user:", message);
       set({ error: message });
       throw err;
     }
